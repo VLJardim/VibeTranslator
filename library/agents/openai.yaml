@@ -1,0 +1,4 @@
+interface:
+  display_name: "VibeTranslator"
+  short_description: "Trace vague bugs and turn ideas into testable prompts"
+  default_prompt: "Use $vibe-translator to translate my idea or bug report into a prompt, explain what it affects, and include a repeatable check."

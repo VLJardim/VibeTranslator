@@ -1,0 +1,8 @@
+{
+  "start": "quay",
+  "areas": {
+    "quay": { "landmark": "boat house", "exit": "cross the stone bridge", "next": "n7", "trees": "sparse", "mode": "walk" },
+    "n7": { "landmark": "red bell tower", "exit": "ride the lift", "next": "s2", "trees": "cedar", "mode": "glide", "layers": 4 },
+    "s2": { "landmark": "glass mill", "exit": "return to town", "next": "quay", "trees": "cedar", "mode": "glide", "layers": 1 }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "preview": {"version":"18","schedule":"./beta.mjs"},
+  "live": {"version":"17","schedule":"./board.mjs"}
+}
