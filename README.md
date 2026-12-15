@@ -3,26 +3,31 @@
 </p>
 
 <p align="center">
-  <a href="docs/install.md"><strong>Installation</strong></a> &nbsp;·&nbsp;
-  <a href="docs/examples.md"><strong>Worked examples</strong></a> &nbsp;·&nbsp;
-  <a href="#development-areas"><strong>12 development areas</strong></a> &nbsp;·&nbsp;
-  <a href="LICENSE"><strong>MIT license</strong></a>
+  <a href="docs/install.md"><strong>Install</strong></a> &nbsp;·&nbsp;
+  <a href="docs/examples.md"><strong>Examples</strong></a> &nbsp;·&nbsp;
+  <a href="#development-areas"><strong>Specialists</strong></a> &nbsp;·&nbsp;
+  <a href="LICENSE"><strong>MIT</strong></a>
 </p>
 
 **You don’t need to know the technical term.** Describe what you want to build or what feels off. VibeTranslator turns your words into a prompt for your AI coding tool, explains what the change affects and includes a repeatable test.
 
-## Try it
+## Get started
 
-| Where you are | What to use | How to start |
-| --- | --- | --- |
-| ChatGPT, Claude, Gemini or another chat | [**Text file**](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator.txt) | Attach the file or [copy the text](downloads/VibeTranslator.txt). Send the message below. |
-| A tool with skill uploads | [**Single skill ZIP**](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/vibe-translator.zip) | Upload the ZIP. One skill covers all 12 areas. |
-| Codex in a project | [**Full Codex ZIP**](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator-codex.zip) | [Merge the two folders](docs/install.md#install-the-full-codex-library) for 13 skills and 24 custom agents. |
+| Setup | How to start |
+| --- | --- |
+| **Chat** | Attach the [text file](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator.txt) or [paste the instructions](downloads/VibeTranslator.txt) in ChatGPT, Claude, Gemini or another chat. |
+| **Skill upload** | Upload the [single skill ZIP](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/vibe-translator.zip) for all 12 development areas. |
+| **Codex** | Download the [Codex ZIP](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator-codex.zip) and [merge two folders](docs/install.md#install-the-full-codex-library) for 13 skills and 24 custom agents. |
+
+Try this as your first message.
 
 ```text
-Use VibeTranslator. I'm building a website and I want a prompt for Codex.
-My cart is haunted. I hit + twice, it hits 3, then moonwalks back to 2.
-It's worse on slow Wi-Fi. Please don't redo the whole cart.
+Use VibeTranslator. I'm building a website.
+I want a prompt for Codex.
+
+My cart is haunted. I hit + twice, it hits 3,
+then moonwalks back to 2. It's worse on slow
+Wi-Fi. Please don't redo the whole cart.
 ```
 
 Prefer the terminal? Install the main skill in your Codex project with the [skills CLI](https://github.com/vercel-labs/skills).
