@@ -9,7 +9,7 @@
   <a href="LICENSE"><strong>MIT</strong></a>
 </p>
 
-**You don’t need to know the technical term.** Describe what you want to build or what feels off. VibeTranslator turns your words into a prompt with a repeatable test. Ready to build it here? Use [`/make no mistakes`](#make-no-mistakes) to take the idea through a working demo and review.
+**You don’t need to know the technical term.** Describe what you want to build or what feels off. VibeTranslator turns your words into a prompt with a repeatable test. Ready to build it here? Use [`/makenomistakes`](#make-no-mistakes) to take the idea through a working demo and review.
 
 ## Get started
 
@@ -43,13 +43,13 @@ npx skills add VLJardim/VibeTranslator --skill vibe-translator --agent codex --c
 Already described the idea? Send one line in the same conversation.
 
 ```text
-/make no mistakes
+/makenomistakes
 ```
 
 In Codex, select the skill first. You can also give it the idea in the same message.
 
 ```text
-$vibe-translator /make no mistakes Build a CLI here for our mango stand. Record sales, show today's total and let me undo a typo.
+$vibe-translator /makenomistakes Build a CLI here for our mango stand. Record sales, show today's total and let me undo a typo.
 ```
 
 1. **Define the demo.** Turn the idea into a short brief and a revision plan with a check for each outcome.

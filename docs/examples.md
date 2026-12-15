@@ -2,7 +2,7 @@
 
 [Return to VibeTranslator](../README.md) · [Install](install.md)
 
-- [Building a mango stand tracker](#building-a-mango-stand-tracker) — go from a rough idea to a demo with `/make no mistakes`.
+- [Building a mango stand tracker](#building-a-mango-stand-tracker) — go from a rough idea to a demo with `/makenomistakes`.
 - [Coming back after a fix](#coming-back-after-a-fix) — a passing test missed the screen people use.
 - [Finding the laggy forest](#finding-the-laggy-forest) — distinguish a delay in the controls from a slow frame.
 - [From Codex to Lovable](#from-codex-to-lovable) — turn a new idea into a mobile website brief.
@@ -12,7 +12,7 @@
 Start with the [command](install.md#make-no-mistakes) in a new project.
 
 ```text
-$vibe-translator /make no mistakes I'm doing a CLI, build it here.
+$vibe-translator /makenomistakes I'm doing a CLI, build it here.
 We keep losing count at our mango stand. I want to type sold and a
 number, check today's total when I reopen it and undo the last sale
 if I mess up. One stand, no prices or accounts.

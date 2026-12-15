@@ -76,7 +76,7 @@ def render():
     yield ROUTER / WORKFLOW, f"<!-- {MARKER} -->\n\n{workflow}\n"
     yield AGENTS / "vt_file_reviewer.toml", agent(
         "vt_file_reviewer",
-        "Review one MVP file and its connections independently for /make no mistakes.",
+        "Review one MVP file and its connections independently for /makenomistakes.",
         reviewer,
     )
     catalog = []
@@ -108,7 +108,7 @@ def render():
         yield SKILLS / name / "SKILL.md", skill(
             name, f"VibeTranslator — {c.title}",
             f"{c.title}. {c.scope} Translate informal requests in this area into prompts with "
-            "codebase evidence, impact explanations and runnable checks. Build only on /make no mistakes.",
+            "codebase evidence, impact explanations and runnable checks. Build only on /makenomistakes.",
             f"Selected category — {c.title}. {c.scope} A direct invocation answers the category question "
             "unless the request conflicts. If automatically selected from ambiguous clues, ask first.",
             intake, dispatch, *roles, workflow,
@@ -130,7 +130,7 @@ def render():
     yield ROUTER / "SKILL.md", skill(
         "vibe-translator", "VibeTranslator",
         "Turn vibe coding shorthand, software ideas and vague bugs into build prompts for a chosen AI tool. "
-        "Use for codebase research, impact explanations and runnable checks. Only on /make no mistakes, "
+        "Use for codebase research, impact explanations and runnable checks. Only on /makenomistakes, "
         "build, review and revise a working MVP.",
         intake, router, dispatch,
         f"In build mode read [Make no mistakes]({WORKFLOW.as_posix()}) before implementation. "

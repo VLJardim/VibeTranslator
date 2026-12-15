@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Chat](#use-a-chat) · [Upload a skill](#upload-a-skill) · [Code editors](#install-in-an-editor) · [Full Codex library](#install-the-full-codex-library) · [APIs](#use-an-api-or-a-local-model) · [Test it](#check-your-setup)
 
-**Pick one setup.** The text file, single skill and Codex bundle all cover the same 12 areas and support [`/make no mistakes`](#make-no-mistakes). The Codex bundle adds shortcuts and separately named agents. VibeTranslator itself needs no account, service or API key. Your AI provider's usual access, costs and limits still apply.
+**Pick one setup.** The text file, single skill and Codex bundle all cover the same 12 areas and support [`/makenomistakes`](#make-no-mistakes). The Codex bundle adds shortcuts and separately named agents. VibeTranslator itself needs no account, service or API key. Your AI provider's usual access, costs and limits still apply.
 
 ## Use a chat
 
@@ -91,13 +91,13 @@ Use the full instructions or an installed skill. If upgrading, refresh the entir
 
 | Where | One line to send |
 | --- | --- |
-| A conversation with VibeTranslator loaded | `/make no mistakes` |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) or a host that reserves a leading slash | `$vibe-translator /make no mistakes` in Codex. Elsewhere select the skill in the host first and pass the command as message text. |
-| [Claude Code](https://code.claude.com/docs/en/skills) with the optional shortcut below | `/make no mistakes` |
+| A conversation with VibeTranslator loaded | `/makenomistakes` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) or a host that reserves a leading slash | `$vibe-translator /makenomistakes` in Codex. Elsewhere select the skill in the host first and pass the command as message text. |
+| [Claude Code](https://code.claude.com/docs/en/skills) with the optional shortcut below | `/makenomistakes` |
 
 This is a command in the conversation. Some tools handle a leading slash in their own menu before a skill can see it. Use the skill selector in that case. Append your idea after a space or use an idea already discussed. If the category or destination is missing, answer those questions in order. Say **“build here”** to use the current project.
 
-**Optional Claude Code shortcut.** Install the main skill in the project as described above. Copy [make.md](../.claude/commands/make.md) into `.claude/commands/make.md` in that project and start a fresh session. The shortcut takes `no mistakes` as its first two arguments. If you already have a `/make` command, keep yours and use `/vibe-translator /make no mistakes` instead.
+**Optional Claude Code shortcut.** Install the main skill in the project as described above. Copy [makenomistakes.md](../.claude/commands/makenomistakes.md) into `.claude/commands/makenomistakes.md` in that project and start a fresh session. If upgrading, remove the old `make.md` shortcut only if you installed it from VibeTranslator. Leave unrelated commands in place.
 
 **What to expect.** Ordinary requests stay in prompt mode. In build mode, the coordinator implements the agreed scope and maintains a revision plan. The [workflow](../library/make-no-mistakes.md) calls for a second integration pass and a [new reviewer](../library/reviewer.md) per file. This can take more time and model usage. A host without delegation reports self-review separately. A text-only model can supply runnable files and checks but must identify anything it couldn't run.
 

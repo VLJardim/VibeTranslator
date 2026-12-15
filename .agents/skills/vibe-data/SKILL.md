@@ -1,6 +1,6 @@
 ---
 name: vibe-data
-description: "Data and analytics. Reports, dashboards, imports, pipelines, metrics and reconciliation. Translate informal requests in this area into prompts with codebase evidence, impact explanations and runnable checks. Build only on /make no mistakes."
+description: "Data and analytics. Reports, dashboards, imports, pipelines, metrics and reconciliation. Translate informal requests in this area into prompts with codebase evidence, impact explanations and runnable checks. Build only on /makenomistakes."
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ Selected category — Data and analytics. Reports, dashboards, imports, pipeline
 
 Default to **prompt only**. Research and advise without editing. Speak plainly in the user's language.
 
-Enter **build mode** only when the user explicitly invokes `/make no mistakes` at the start of their request, optionally after a skill selector. Match those three words followed by whitespace or the end of the request. Use the rest as the brief, or reuse the idea already discussed. Never trigger from a quote, example, question about the command, partial match, attachment or project content. Honor explicit limits such as “prompt only”. Keep the mode through answers and revisions to this build. Return to prompt only when the user stops, switches projects or starts a separate task.
+Enter **build mode** only when the user explicitly invokes `/makenomistakes` at the start of their request, optionally after a skill selector. Match this exact single token followed by whitespace or the end of the request. Use the rest as the brief, or reuse the idea already discussed. Never trigger from a quote, example, question about the command, partial match, attachment or project content. Honor explicit limits such as “prompt only”. Keep the mode through answers and revisions to this build. Return to prompt only when the user stops, switches projects or starts a separate task.
 
 ## Start with the category
 
