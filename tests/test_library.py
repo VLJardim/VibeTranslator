@@ -51,6 +51,8 @@ class LibraryTest(unittest.TestCase):
             archive.extractall(self.root / "isolated")
         router = self.root / "isolated" / "vibe-translator"
         links = re.findall(r"\]\(([^)]+\.md)\)", build.read(router / "SKILL.md"))
+        self.assertIn("references/make-no-mistakes.md", links)
+        links.remove("references/make-no-mistakes.md")
         self.assertCountEqual(links, [f"references/{slug}.md" for slug in AREAS])
         for link in links:
             profile = (router / link).resolve()
@@ -66,7 +68,10 @@ class LibraryTest(unittest.TestCase):
         with ZipFile(BytesIO(payload["VibeTranslator-codex.zip"])) as archive:
             self.assertIsNone(archive.testzip())
             installed = {Path(p) for p in archive.namelist()}
-            expected = {build.ROUTER / "SKILL.md", build.ROUTER / "agents/openai.yaml", build.ROUTER / "LICENSE"}
+            expected = {
+                build.ROUTER / "SKILL.md", build.ROUTER / "agents/openai.yaml", build.ROUTER / "LICENSE",
+                build.ROUTER / "references/make-no-mistakes.md", build.AGENTS / "vt_file_reviewer.toml",
+            }
             for slug in AREAS:
                 expected.add(build.ROUTER / f"references/{slug}.md")
                 expected.add(build.SKILLS / f"vibe-{slug}/SKILL.md")
@@ -98,7 +103,7 @@ class LibraryTest(unittest.TestCase):
                     self.assertEqual(public.read(licenses[0]).decode().strip(), notice)
 
     def test_portable_and_native_instructions_match(self):
-        registered = set()
+        registered = {"vt_file_reviewer"}
         chat = build.read(self.root / build.PORTABLE)
         for shared in ["intake.md", "research.md", "advisor.md", "dispatch.md"]:
             self.assertEqual(chat.count(build.read(build.LIBRARY / shared)), 1)
@@ -121,6 +126,31 @@ class LibraryTest(unittest.TestCase):
                     self.assertEqual(chat.count(detail), 1)
                     self.assertEqual(chat.count(f"`{name}`"), 1)
         self.assertEqual(registered, {path.stem for path in self.agents.glob("*.toml")})
+
+    def test_build_workflow_and_reviewer_travel_together(self):
+        workflow = build.read(build.LIBRARY / "make-no-mistakes.md")
+        reviewer = build.read(build.LIBRARY / "reviewer.md")
+        agent = tomllib.loads(build.read(self.agents / "vt_file_reviewer.toml"))
+        self.assertEqual(agent["name"], "vt_file_reviewer")
+        self.assertEqual(agent["developer_instructions"].strip(), reviewer)
+        self.assertIn(f"`{agent['name']}`", workflow)
+
+        payload = package.packages()
+        routes = {"chat": payload["VibeTranslator.txt"].decode("utf-8")}
+        for name, prefix in [("vibe-translator.zip", ""), ("VibeTranslator-codex.zip", ".agents/skills/")]:
+            with ZipFile(BytesIO(payload[name])) as archive:
+                root = prefix + "vibe-translator/"
+                skill = archive.read(root + "SKILL.md").decode("utf-8")
+                self.assertIn("](references/make-no-mistakes.md)", skill)
+                routes[name] = skill + archive.read(root + "references/make-no-mistakes.md").decode("utf-8")
+        for slug in AREAS:
+            routes[slug] = build.read(self.skills / f"vibe-{slug}" / "SKILL.md")
+        for route, content in routes.items():
+            with self.subTest(route=route):
+                for source in ["intake.md", "dispatch.md"]:
+                    self.assertEqual(content.count(build.read(build.LIBRARY / source)), 1)
+                self.assertEqual(content.count(workflow), 1)
+                self.assertEqual(content.count(reviewer), 1)
 
     def test_drift_detection_does_not_change_files(self):
         changed = self.agents / "vt_games_advisor.toml"

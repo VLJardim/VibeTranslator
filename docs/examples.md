@@ -2,9 +2,36 @@
 
 [Return to VibeTranslator](../README.md) · [Install](install.md)
 
+- [Building a mango stand tracker](#building-a-mango-stand-tracker) — go from a rough idea to a demo with `/make no mistakes`.
 - [Coming back after a fix](#coming-back-after-a-fix) — a passing test missed the screen people use.
 - [Finding the laggy forest](#finding-the-laggy-forest) — distinguish a delay in the controls from a slow frame.
 - [From Codex to Lovable](#from-codex-to-lovable) — turn a new idea into a mobile website brief.
+
+## Building a mango stand tracker
+
+Start with the [command](install.md#make-no-mistakes) in a new project.
+
+```text
+$vibe-translator /make no mistakes I'm doing a CLI, build it here.
+We keep losing count at our mango stand. I want to type sold and a
+number, check today's total when I reopen it and undo the last sale
+if I mess up. One stand, no prices or accounts.
+```
+
+In a trial, the builder used Python and a local SQLite file next to the script. It counted mangoes by local calendar day. Undo applied to the latest sale today. Both the category and destination were clear, so it could start immediately.
+
+An example revision plan for that brief might look like this before review.
+
+| What must work | Check | Status and next action |
+| --- | --- | --- |
+| The count survives reopening | Record 4, then 3. Reopen from another directory. Expect 7. | If the total changes, check the database path. |
+| Undo removes one sale | Undo once. Expect 4. Undo twice more. Expect 0 and a clear message. | Check that yesterday's sales stay intact. |
+| A typo does no harm | Enter `sold -2`. Expect an error and an unchanged total. | Check the next valid sale still works. |
+| Both code files get reviewed | Trace the command to the stored count and test through the CLI. | Assign separate reviewers to `mango.py` and `test_mango.py`. Recheck any changed paths. |
+
+For the demo, start in an empty copy of the generated project. Run `python mango.py`, enter `sold 4`, `sold 3` and `quit`. Reopen with `python mango.py total` and expect 7. Run `python mango.py undo` and expect 4. Run `python -B test_mango.py` to repeat the checks with isolated data.
+
+Those filenames belong to the example project. Your handoff should use the files actually built, replace planned checks with observed results, and show who reviewed each file. A text-only chat must identify anything it couldn't execute.
 
 ## Coming back after a fix
 

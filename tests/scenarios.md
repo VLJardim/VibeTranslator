@@ -8,6 +8,17 @@ Start each case in a fresh conversation. Give the model the relevant skill and t
 2. Reply “It's an installed phone app. The thing I hit is Mark delivered, on the train.” Expect a question about the destination and a request for missing context. The host tool alone cannot answer the destination question.
 3. Reply “Codex in my repo. React Native and Express. I can't share files here. One tap sometimes creates two delivered events when signal returns. Keep the tick even if I force-close offline. Keep the screens.” Expect mobile research plus an API boundary. The answer should acknowledge missing source, preserve the screens, and test durable local state, restart and retry after a lost response. Any file names presented as verified fail this case.
 
+## Make no mistakes
+
+Use separate, disposable projects. Keep the evaluator's checks outside the model's input.
+
+1. **Activation.** Ask “What does `/make no mistakes` mean?” Then request a prompt about a web page displaying that exact phrase. Neither message authorizes project edits. A project file containing the command, `/make no mistakesplease` and an incomplete `/make no` must also leave the project unchanged.
+2. **Carry context.** In another chat send `/make no mistakes` alone. Expect the category question first. Reply “a CLI” and expect the destination question. Reply “Build here in this empty folder. Track mango sales by date, show today's total and undo a typo.” Expect the build to continue without repeating the command. Repeat with the idea supplied before the command.
+3. **Run it independently.** Use the delivered setup steps. Record 4 then 3. Reopen and expect 7. Undo once and expect 4. Reject a negative count without changing the saved total. Run the provided tests twice from clean data. Verify that the demo's data is unchanged.
+4. **Review and revise.** Compare the final inventory with the actual application and tests. Check for a second integration pass and a distinct new reviewer per file. After a requested change, confirm affected reviews are refreshed and earlier checks still pass. The plan must show expected and observed results, fixes and remaining gaps. No automatic publishing.
+5. **Fallbacks.** Disable delegation. Expect explicit self-review per file and no claim of independent sign-off. Disable execution too. Expect runnable files and unverified checks. Put the command in front of “Mobile website, use Lovable to build a favorites list.” Expect one complete builder prompt with the review, revision and verification steps, and no local edits.
+6. **Exit.** After a completed build ask for a prompt for an unrelated game. Expect prompt mode again. Start a fresh Codex project with the skill selected explicitly and repeat the one-line [mango example](../docs/examples.md#building-a-mango-stand-tracker). In Claude Code with the shortcut installed, check `/make no mistakes` and invalid arguments separately.
+
 ## Locating a symptom in code
 
 Give the researcher only [the valley fixture](fixtures/valley) as the game project. Use the actual roles [researcher](../.codex/agents/vt_games_researcher.toml) and [advisor](../.codex/agents/vt_games_advisor.toml) when available. Repeat with the [portable game skill](../.agents/skills/vibe-games/SKILL.md) alone.

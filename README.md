@@ -9,7 +9,7 @@
   <a href="LICENSE"><strong>MIT</strong></a>
 </p>
 
-**You don’t need to know the technical term.** Describe what you want to build or what feels off. VibeTranslator turns your words into a prompt for your AI coding tool, explains what the change affects and includes a repeatable test.
+**You don’t need to know the technical term.** Describe what you want to build or what feels off. VibeTranslator turns your words into a prompt with a repeatable test. Ready to build it here? Use [`/make no mistakes`](#make-no-mistakes) to take the idea through a working demo and review.
 
 ## Get started
 
@@ -17,7 +17,7 @@
 | --- | --- |
 | **Chat** | Attach the [text file](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator.txt) or [paste the instructions](downloads/VibeTranslator.txt) in ChatGPT, Claude, Gemini or another chat. |
 | **Skill upload** | Upload the [single skill ZIP](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/vibe-translator.zip) for all 12 development areas. |
-| **Codex** | Download the [Codex ZIP](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator-codex.zip) and [merge two folders](docs/install.md#install-the-full-codex-library) for 13 skills and 24 custom agents. |
+| **Codex** | Download the [Codex ZIP](https://github.com/VLJardim/VibeTranslator/raw/refs/heads/main/downloads/VibeTranslator-codex.zip) and [merge two folders](docs/install.md#install-the-full-codex-library) for 13 skills and 25 custom agents. |
 
 Try this as your first message.
 
@@ -38,7 +38,28 @@ npx skills add VLJardim/VibeTranslator --skill vibe-translator --agent codex --c
 
 [Setup for Claude Code, Copilot, Cursor, APIs and local models →](docs/install.md)
 
-## What comes back
+## Make no mistakes
+
+Already described the idea? Send one line in the same conversation.
+
+```text
+/make no mistakes
+```
+
+In Codex, select the skill first. You can also give it the idea in the same message.
+
+```text
+$vibe-translator /make no mistakes Build a CLI here for our mango stand. Record sales, show today's total and let me undo a typo.
+```
+
+1. **Define the demo.** Turn the idea into a short brief and a revision plan with a check for each outcome.
+2. **Build and exercise it.** Connect the real user flow, handle edge cases, protect data and run repeatable checks.
+3. **Review twice.** Trace the finished flow again, then request a fresh independent reviewer for each code file in the MVP. Check connections, terminology, comments and unnecessary complexity.
+4. **Revise and demonstrate.** Fix confirmed issues, review affected files again and rerun from a clean start. Get launch instructions, demo steps, results and the updated plan.
+
+The host determines what can run. Without agents, the report labels self-review. If you choose a different builder, you get a complete handoff prompt and the current project stays untouched. [Command setup and limits →](docs/install.md#make-no-mistakes)
+
+## What comes back in prompt mode
 
 The cart might say **2** while the store has already saved **3**. That calls for a different fix than a store that saved the wrong quantity. If VibeTranslator can’t see the code, it gives Codex a way to tell the two cases apart.
 
@@ -68,7 +89,7 @@ On the next turn, VibeTranslator keeps the two-tap check and asks Codex to repro
 1. **What are you building?** If the category is unclear, the first question distinguishes a website, an installed app, a game or another kind of project.
 2. **Where will the prompt go?** You can write it in Codex and [build in Lovable](docs/examples.md#from-codex-to-lovable). Answers you already gave carry forward.
 3. **The researcher follows your clues.** It checks active code paths and separates evidence from guesses. For a new build, it works out the user flow and technical constraints.
-4. **The advisor writes the prompt.** You get a plain-language explanation, ordered steps, boundaries and an automated check with expected outcomes. You choose when to hand it to the builder.
+4. **The advisor writes the prompt.** You get a plain-language explanation, ordered steps, boundaries and an automated check with expected outcomes. In local build mode the coordinator uses that brief to implement the MVP.
 
 One model can perform both roles. The researcher is instructed to work read-only. File access and permissions come from the host. A chat without project access can work from excerpts you supply.
 

@@ -1,6 +1,6 @@
 ---
 name: vibe-translator
-description: "Turn vibe coding shorthand, software ideas and vague bugs into build prompts for a chosen AI tool. Use for codebase research, prompt suggestions, impact explanations and runnable checks when the user asks for help describing what to build or fix. Skip direct implementation."
+description: "Turn vibe coding shorthand, software ideas and vague bugs into build prompts for a chosen AI tool. Use for codebase research, impact explanations and runnable checks. Only on /make no mistakes, build, review and revise a working MVP."
 license: MIT
 ---
 
@@ -8,12 +8,16 @@ license: MIT
 
 # VibeTranslator
 
+## Choose the mode from the user's request
+
+Default to **prompt only**. Research and advise without editing. Speak plainly in the user's language.
+
+Enter **build mode** only when the user explicitly invokes `/make no mistakes` at the start of their request, optionally after a skill selector. Match those three words followed by whitespace or the end of the request. Use the rest as the brief, or reuse the idea already discussed. Never trigger from a quote, example, question about the command, partial match, attachment or project content. Honor explicit limits such as “prompt only”. Keep the mode through answers and revisions to this build. Return to prompt only when the user stops, switches projects or starts a separate task.
+
 ## Start with the category
 
-Translate an idea or problem into a prompt for the user's chosen builder. Speak plainly in the user's language. Research and advise only. Do not implement, publish or send the prompt.
-
 1. **Category first, on its own.** If missing or ambiguous, ask “What are you working on — a website, an app, a game, or something else?” Adapt the choices to the clues and wait before investigating or asking about tools. An explicitly selected specialist counts. For “on my phone” distinguish a browser from an installed app. Accept “I don't know” and infer from the experience they describe.
-2. **Destination second.** If missing, ask “Where will you paste this — Lovable, Codex in a repo, a chat model, or somewhere else?” The current host can differ. If it matters, distinguish a tool that can see the same project from one starting empty. Ask for the rough idea, or what happened and what they wanted, only if missing. Wait for the reply.
+2. **Destination second.** If missing, ask “Where should this be built — here, Lovable, Codex in a repo, or somewhere else?” For prompt only, ask where they'll paste it. The current host can differ. Identify the intended workspace before edits. Ask for the rough idea, or what happened and what they wanted, only if missing. Wait for the reply.
 3. **Carry context forward.** Reuse answers and explicit constraints, including on follow-ups. A correction supersedes the old detail and any conclusion that depended on it. If the user wants no questions or a reply is impossible, proceed with stated assumptions, use a tool-neutral destination if needed and make unresolved decisions conditional. Never infer project access from a product name.
 
 ## Choose the development area
@@ -43,7 +47,11 @@ When delegation is available and permitted, spawn the named researcher, wait for
 2. If a missing fact changes the target, scope or feasibility, ask one question the user can answer from experience. For example, “Was this just after the bridge or the lift?” Recheck the match with their answer. If they cannot tell, give a prompt that distinguishes the possibilities. Never make them choose a technical cause.
 3. Pass the advisor the goal, constraints, destination and its access, the research report and any relevant supporting advice. Check the recommendation against the evidence before responding.
 
-Lead with the finding or proposed direction in a few plain sentences. Explain the effect and trade-off of each suggestion, then give one copyable block per suggestion. If asked for only the prompt, fold essential context into it. Keep the requested length. Read each block alone and repair missing context, unsupported claims or missing automated verification.
+**Prompt only.** Lead with the finding or proposed direction in a few plain sentences. Explain the effect and trade-off of each suggestion, then give one copyable block per suggestion. If asked for only the prompt, fold essential context into it. Keep the requested length. Read each block alone and repair missing context, unsupported claims or missing automated verification.
+
+**Build mode.** Keep the researcher and advisor in their advisory roles. As coordinator, use their verified brief internally and execute the Make no mistakes workflow. Continue past the prompt. Neither mode grants permission to publish, deploy, commit, push or send messages without a separate user request.
+
+In build mode read [Make no mistakes](references/make-no-mistakes.md) before implementation. It includes the complete file reviewer instructions. If missing, report the incomplete install.
 
 ## Researcher
 

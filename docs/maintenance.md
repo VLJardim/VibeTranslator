@@ -1,6 +1,6 @@
 # Maintaining VibeTranslator
 
-Edit the shared instructions and [category profiles](../library/categories) under [library](../library). The [builder](../scripts/build.py) produces the portable files and the two Codex roles for each category. Include the generated files and [downloads](../downloads) with your changes so people can use the library directly.
+Edit the shared instructions and [category profiles](../library/categories) under [library](../library). The [builder](../scripts/build.py) produces the portable files, two Codex roles for each category and the shared file reviewer. The router loads [the build workflow](../library/make-no-mistakes.md) and [reviewer instructions](../library/reviewer.md) from one reference. Standalone specialists and chat files embed both. The optional [Claude Code shortcut](../.claude/commands/make.md) forwards arguments to the installed skill. Include the generated files and [downloads](../downloads) with your changes so people can use the library directly.
 
 ```sh
 python -B scripts/build.py
